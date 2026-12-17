@@ -8,6 +8,7 @@ permissions:
 jobs:
   host:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
@@ -19,6 +20,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python tools/package.py
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
         with:
           name: platform-${{ matrix.os }}
           path: dist/*.zip
@@ -63,6 +65,7 @@ jobs:
             done
           done
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
         with:
           name: experimental-firmware-do-not-flash-before-backup
           path: |

@@ -23,7 +23,7 @@ The second revision is **not assumed identical** to the first. A9 cameras may us
 
 Read [docs/INSTALL.md](docs/INSTALL.md) and [docs/FIRST_BOARD.md](docs/FIRST_BOARD.md). Build the SerialEcho sketch first. The hardware platform uses the official ARM GNU compiler and Arduino IDE/CLI; no SDK download or CMake is required for v0.1.
 
-No publicly hosted Boards Manager URL or prebuilt toolchain is published. Manual sketchbook installation is the initial route. Windows host tests and Linux ARM Arduino cross-build are defined in Actions; physical operation and native Windows Arduino builds are still to be demonstrated.
+No publicly hosted Boards Manager URL or prebuilt toolchain is published. CI tests run on every push/PR; artifact upload is manual via Actions > Run workflow (requires available GitHub storage quota). Manual sketchbook installation is the initial route. Windows host tests and Linux ARM Arduino cross-build are defined in Actions; physical operation and native Windows Arduino builds are still to be demonstrated.
 
 ## Roadmap
 
