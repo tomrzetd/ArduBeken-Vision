@@ -1,0 +1,71 @@
+name: Arduino core and host tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -v
+      - run: python tools/package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: platform-${{ matrix.os }}
+          path: dist/*.zip
+  arduino:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install ARM compiler and newlib
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi
+          arm-none-eabi-gcc --version
+      - name: Mock core API and wraparound tests
+        run: |
+          core=hardware/tomrzetd/bk7252/cores/bk7252
+          for allowed in 0 1; do
+            g++ -std=c++11 -Wall -Wextra -DBOARD_LED_ALLOWED=$allowed -I"$core" -Ihardware/tomrzetd/bk7252/variants/hb6_211125 tests/test_core.cpp "$core/Arduino.cpp" -o /tmp/test_core
+            /tmp/test_core
+          done
+      - name: Install local board platform
+        run: |
+          echo "ARDUINO_DIRECTORIES_USER=$RUNNER_TEMP/sketchbook" >> "$GITHUB_ENV"
+          python tools/install.py --sketchbook "$RUNNER_TEMP/sketchbook"
+      - name: Compile both revisions and LED permission variants
+        shell: bash
+        run: |
+          set -eu
+          arduino-cli board listall
+          mkdir -p "$RUNNER_TEMP/builds"
+          i=0
+          for board in hb6_211115 hb6_211125:led=off hb6_211125:led=p4; do
+            for sketch in SerialEcho Blink; do
+              i=$((i+1))
+              build="$RUNNER_TEMP/builds/$i"
+              arduino-cli compile --fqbn "tomrzetd:bk7252:$board" --build-path "$build" "hardware/tomrzetd/bk7252/libraries/ArduBekenBasics/examples/$sketch"
+              python hardware/tomrzetd/bk7252/tools/bkimage.py verify "$build/$sketch.ino.bin"
+              arm-none-eabi-objdump -h "$build/$sketch.ino.elf"
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experimental-firmware-do-not-flash-before-backup
+          path: |
+            ${{ runner.temp }}/builds/**/*.elf
+            ${{ runner.temp }}/builds/**/*.bin
+            ${{ runner.temp }}/builds/**/*.map

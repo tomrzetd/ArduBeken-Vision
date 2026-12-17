@@ -1,0 +1,23 @@
+name=ArduBeken Vision (BK7252U experimental)
+version=0.1.0
+compiler.path=
+python.cmd=python3
+python.cmd.windows=python
+compiler.c.cmd=arm-none-eabi-gcc
+compiler.cpp.cmd=arm-none-eabi-g++
+compiler.ar.cmd=arm-none-eabi-ar
+compiler.objcopy.cmd=arm-none-eabi-objcopy
+compiler.size.cmd=arm-none-eabi-size
+compiler.common.flags=-mcpu=arm968e-s -marm -mthumb-interwork -Os -g -ffunction-sections -fdata-sections -fno-common -Wall -Wextra -DARDUINO={runtime.ide.version} -DARDUINO_ARCH_BK7252 -DARDUINO_{build.board} {build.extra_flags}
+recipe.c.o.pattern="{compiler.path}{compiler.c.cmd}" {compiler.common.flags} -std=gnu11 {includes} -c "{source_file}" -o "{object_file}"
+recipe.cpp.o.pattern="{compiler.path}{compiler.cpp.cmd}" {compiler.common.flags} -std=gnu++11 -fno-exceptions -fno-rtti -fno-threadsafe-statics -fno-use-cxa-atexit {includes} -c "{source_file}" -o "{object_file}"
+recipe.S.o.pattern="{compiler.path}{compiler.c.cmd}" -mcpu=arm968e-s -marm {includes} -x assembler-with-cpp -c "{source_file}" -o "{object_file}"
+recipe.ar.pattern="{compiler.path}{compiler.ar.cmd}" rcs "{archive_file_path}" "{object_file}"
+recipe.c.combine.pattern="{compiler.path}{compiler.c.cmd}" -mcpu=arm968e-s -marm -mthumb-interwork --specs=nano.specs --specs=nosys.specs -nostartfiles "-T{build.core.path}/flash.ld" -Wl,--gc-sections,-u,_vector_start "-Wl,-Map,{build.path}/{build.project_name}.map" -o "{build.path}/{build.project_name}.elf" {object_files} -Wl,--whole-archive "{archive_file_path}" -Wl,--no-whole-archive -Wl,--start-group -lc -lgcc -lnosys -Wl,--end-group
+recipe.objcopy.bin.pattern="{python.cmd}" "{runtime.platform.path}/tools/bkimage.py" pack --objcopy "{compiler.path}{compiler.objcopy.cmd}" --elf "{build.path}/{build.project_name}.elf" --output "{build.path}/{build.project_name}.bin"
+recipe.output.tmp_file={build.project_name}.bin
+recipe.output.save_file={build.project_name}.{build.variant}.bin
+recipe.size.pattern="{compiler.path}{compiler.size.cmd}" -A "{build.path}/{build.project_name}.elf"
+recipe.size.regex=^(?:\.vectors|\.text|\.data|\.ARM.extab|\.ARM.exidx|\.preinit_array|\.init_array|\.fini_array)\s+([0-9]+).*
+recipe.size.regex.data=^(?:\.data|\.bss)\s+([0-9]+).*
+tools.beken.upload.pattern="{python.cmd}" "{runtime.platform.path}/tools/bktool.py" upload --port "{serial.port}" --board "{build.variant}" --image "{build.path}/{build.project_name}.bin"

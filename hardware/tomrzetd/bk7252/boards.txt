@@ -1,0 +1,27 @@
+menu.led=LED GPIO permission
+hb6_211115.name=HB6 V1.0D211115 (experimental)
+hb6_211115.build.board=HB6_211115
+hb6_211115.build.variant=hb6_211115
+hb6_211115.build.core=bk7252
+hb6_211115.build.extra_flags=-DBOARD_LED_ALLOWED=1
+hb6_211115.upload.tool=beken
+hb6_211115.upload.tool.default=beken
+hb6_211115.upload.maximum_size=1114112
+hb6_211115.upload.maximum_data_size=246000
+hb6_211115.upload.protocol=uart
+hb6_211115.upload.speed=115200
+
+hb6_211125.name=HB6 V1.0D211125 (experimental)
+hb6_211125.build.board=HB6_211125
+hb6_211125.build.variant=hb6_211125
+hb6_211125.build.core=bk7252
+hb6_211125.upload.tool=beken
+hb6_211125.upload.tool.default=beken
+hb6_211125.upload.maximum_size=1114112
+hb6_211125.upload.maximum_data_size=246000
+hb6_211125.upload.protocol=uart
+hb6_211125.upload.speed=115200
+hb6_211125.menu.led.off=Disabled - serial only (default)
+hb6_211125.menu.led.off.build.extra_flags=-DBOARD_LED_ALLOWED=0
+hb6_211125.menu.led.p4=P4 verified by user (active low)
+hb6_211125.menu.led.p4.build.extra_flags=-DBOARD_LED_ALLOWED=1

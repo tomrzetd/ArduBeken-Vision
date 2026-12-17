@@ -1,0 +1,1 @@
+UART protocol subset from Apache02/bk7252-cam at d38ec6b517f0293a8eb7f3042817a7e586266b51 (tools/flasher/bkutils), originally BekenCorp. BSD-licensed per original headers and upstream NOTICE. Original copyright headers are retained. boot_intf.py modified for bounded serial writes and sector write timeout. No HID transport or vendor binary is included.
