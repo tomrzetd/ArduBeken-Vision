@@ -1,0 +1,15 @@
+#ifndef PLATFORM_BOOT_H
+#define PLATFORM_BOOT_H
+
+#include "platform/arm.h"
+#include "platform/stacks.h"
+
+#define RAM_VECTORS_IRQ_ADDR       0x00400000
+#define RAM_VECTORS_FIQ_ADDR       0x00400004
+#define RAM_VECTORS_SWI_ADDR       0x00400008
+#define RAM_VECTORS_UNDEFINED_ADDR 0x0040000C
+#define RAM_VECTORS_PABORT_ADDR    0x00400010
+#define RAM_VECTORS_DABORT_ADDR    0x00400014
+#define RAM_VECTORS_RESERVED_ADDR  0x00400018
+
+#endif // PLATFORM_BOOT_H
