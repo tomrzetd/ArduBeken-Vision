@@ -7,7 +7,12 @@ __pycache__/
 *.a
 dist/
 build/
+build-*/
 platform.local.txt
 factory.bin
 manifest.json
 backups/
+
+*.part
+*.fal.json
+*.fal.json.tmp

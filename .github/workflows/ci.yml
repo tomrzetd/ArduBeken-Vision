@@ -48,17 +48,21 @@ jobs:
         run: |
           echo "ARDUINO_DIRECTORIES_USER=$RUNNER_TEMP/sketchbook" >> "$GITHUB_ENV"
           python tools/install.py --sketchbook "$RUNNER_TEMP/sketchbook"
-      - name: Compile both revisions and LED permission variants
+      - name: Compile HB6 candidates and N research profile
         shell: bash
         run: |
           set -eu
           arduino-cli board listall
           mkdir -p "$RUNNER_TEMP/builds"
           i=0
-          for board in hb6_211115 hb6_211125:led=off hb6_211125:led=p4; do
+          for board in hb6_211115 hb6_211125:led=off hb6_211125:led=p4 a9_bk7252n_compile; do
             for sketch in SerialEcho Blink; do
               i=$((i+1))
-              build="$RUNNER_TEMP/builds/$i"
+              if [ "$board" = a9_bk7252n_compile ]; then
+                build="$RUNNER_TEMP/research-builds/$i"
+              else
+                build="$RUNNER_TEMP/builds/$i"
+              fi
               arduino-cli compile --fqbn "tomrzetd:bk7252:$board" --build-path "$build" "hardware/tomrzetd/bk7252/libraries/ArduBekenBasics/examples/$sketch"
               python hardware/tomrzetd/bk7252/tools/bkimage.py verify "$build/$sketch.ino.bin"
               arm-none-eabi-objdump -h "$build/$sketch.ino.elf"
@@ -72,3 +76,4 @@ jobs:
             ${{ runner.temp }}/builds/**/*.elf
             ${{ runner.temp }}/builds/**/*.bin
             ${{ runner.temp }}/builds/**/*.map
+
