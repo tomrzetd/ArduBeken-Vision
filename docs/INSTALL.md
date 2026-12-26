@@ -1,4 +1,6 @@
-# Install / Build v0.1
+# Install / Build v0.1.1
+
+For BK7252N, use the [separate research/Verify-only procedure](BK7252N_BENCH.md). The HB6 upload workflow below is not an N recovery or flash procedure.
 
 ## Prerequisites
 
@@ -41,3 +43,4 @@ python hardware/tomrzetd/bk7252/tools/bkimage.py verify build/SerialEcho.ino.bin
 ```
 
 The .elf and map are diagnostics; .bin is CRC-XIP **application only**, never at physical address zero. Do not use other flashers or upload until the first-board procedure is complete. Host package: `python tools/package.py` creates a ZIP of the manual platform installer, not a Boards Manager release.
+

@@ -1,5 +1,7 @@
 # First real board — HB6_V1_0D211125
 
+**BK7252U/HB6 candidate only.** For BK7252N, use the [read-only FAL and Verify-only bench plan](BK7252N_BENCH.md). Do not treat a FAL capture as ROM-upload authorization.
+
 1. Photograph both PCB sides, read exact SoC, inspect camera flex and flash identification. Verify GND, UART1 TX/RX pads and voltage with a meter/logic probe; do not assume test pads or USB D+/D- are UART. Note the upstream 211115 profile describes UART1 P10/P11 and LED P4 active-low; physical connection and LED assignment of 211125 remain unverified.
 2. Connect 3.3 V TTL RX↔TX, GND↔GND. Use suitable board power; do not feed 5 V to GPIO or externally power a connected battery. Keep camera sensor wiring untouched.
 3. Record stock boot log at 115200 8N1. Close terminal before invoking uploader. Later verify stock bootloader/partition map using the backup and upstream [partitions.md](https://github.com/Apache02/bk7252-cam/blob/d38ec6b517f0293a8eb7f3042817a7e586266b51/docs/partitions.md). If not proven, stop after read-only investigation; do not flash.
@@ -36,3 +38,4 @@ Writer requires matching backup path, board, port, flash ID, untouched bootloade
 - RAM 0x00400020 through 0x0043ffff; first 32 bytes reserved for vector hooks. Five mode stacks reserve 0x3be0; heap ends before stacks.
 - Timer bank 0 from 26 MHz clock, period 26000; IRQ tick counts can be lost if interrupts are blocked for more than one tick. Timing is a bench test, not a guarantee. UART is polling, with no RX ring.
 - Explicit GPIO allowlist prevents poking unknown camera/mux/SD pins. No watchdog service in v0.1; the app disables ARM WDT.
+

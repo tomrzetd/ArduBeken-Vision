@@ -25,3 +25,17 @@ hb6_211125.menu.led.off=Disabled - serial only (default)
 hb6_211125.menu.led.off.build.extra_flags=-DBOARD_LED_ALLOWED=0
 hb6_211125.menu.led.p4=P4 verified by user (active low)
 hb6_211125.menu.led.p4.build.extra_flags=-DBOARD_LED_ALLOWED=1
+
+
+# Research profile: compile existing BK7252U candidate only; no N HAL confirmed.
+a9_bk7252n_compile.name=A9 BK7252N (research - VERIFY ONLY)
+a9_bk7252n_compile.build.board=A9_BK7252N_COMPILE
+a9_bk7252n_compile.build.variant=a9_bk7252n_compile
+a9_bk7252n_compile.build.core=bk7252
+a9_bk7252n_compile.build.extra_flags=-DBOARD_LED_ALLOWED=0
+a9_bk7252n_compile.upload.tool=compile_only
+a9_bk7252n_compile.upload.tool.default=compile_only
+a9_bk7252n_compile.upload.maximum_size=1114112
+a9_bk7252n_compile.upload.maximum_data_size=246000
+a9_bk7252n_compile.upload.protocol=uart
+a9_bk7252n_compile.upload.speed=115200

@@ -1,5 +1,5 @@
 name=ArduBeken Vision (BK7252U experimental)
-version=0.1.0
+version=0.1.1
 compiler.path=
 python.cmd=python3
 python.cmd.windows=python
@@ -22,3 +22,7 @@ recipe.size.pattern="{compiler.path}{compiler.size.cmd}" -A "{build.path}/{build
 recipe.size.regex=^(?:\.vectors|\.text|\.data|\.ARM.extab|\.ARM.exidx|\.preinit_array|\.init_array|\.fini_array)\s+([0-9]+).*
 recipe.size.regex.data=^(?:\.data|\.bss)\s+([0-9]+).*
 tools.beken.upload.pattern="{python.cmd}" "{runtime.platform.path}/tools/bktool.py" upload --port "{serial.port}" --board "{build.variant}" --image "{build.path}/{build.project_name}.bin"
+
+
+# Research profile deliberately cannot upload; do not redirect to bktool.
+tools.compile_only.upload.pattern="{python.cmd}" "{runtime.platform.path}/tools/refuse_upload.py"

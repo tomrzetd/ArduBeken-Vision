@@ -5,7 +5,7 @@ import hashlib
 import argparse
 root=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument("--output",type=Path,default=root/"dist"/"ardubeken-vision-0.1.0.zip")
+p.add_argument("--output",type=Path,default=root/"dist"/"ardubeken-vision-0.1.1.zip")
 a=p.parse_args()
 a.output.parent.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(a.output,"w",zipfile.ZIP_DEFLATED) as z:
